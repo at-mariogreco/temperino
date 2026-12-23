@@ -1,0 +1,626 @@
+﻿<!--
+    Temperino - interfaccia grafica (WPF)
+    Licenza: GNU GPL versione 3 o successiva (vedi LICENSE.txt). Nessuna garanzia.
+
+    Stile secondo le linee guida Microsoft per Windows 11:
+      - carattere Segoe UI Variable; scala tipografica Caption 12, Body 14, Body Strong 14,
+        Subtitle 20, Title 28 (Semibold solo per i titoli)
+      - angoli: 4px per i controlli e gli elementi della pagina
+      - spaziature: 8 tra pulsanti e tra controllo e intestazione, 12 tra aree di contenuto,
+        16 tra bordo del riquadro e testo
+      - focus da tastiera: doppio bordo (2px esterno, 1px interno)
+    I colori qui sono quelli del tema chiaro: TemperinoGUI.ps1 li sostituisce con quelli
+    di Windows (chiaro, scuro o contrasto elevato).
+-->
+<Window xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Temperino" Width="1060" Height="720" MinWidth="900" MinHeight="580"
+        WindowStartupLocation="CenterScreen" FontFamily="Segoe UI Variable Text, Segoe UI" FontSize="14"
+        Background="{DynamicResource Sfondo}" Foreground="{DynamicResource Testo}"
+        AutomationProperties.Name="Temperino">
+  <Window.Resources>
+    <!-- ======== Colori (sostituiti dallo script in base al tema di Windows) ======== -->
+    <SolidColorBrush x:Key="Sfondo" Color="#F3F3F3"/>
+    <SolidColorBrush x:Key="Pannello" Color="#EBEBEB"/>
+    <SolidColorBrush x:Key="SfondoScheda" Color="#FFFFFF"/>
+    <SolidColorBrush x:Key="Testo" Color="#1B1B1B"/>
+    <SolidColorBrush x:Key="TestoTenue" Color="#5F5F5F"/>
+    <SolidColorBrush x:Key="Bordo" Color="#E0E0E0"/>
+    <SolidColorBrush x:Key="Passaggio" Color="#E1E1E1"/>
+    <SolidColorBrush x:Key="Selezione" Color="#DCDCDC"/>
+    <SolidColorBrush x:Key="Accento" Color="#0067C0"/>
+    <SolidColorBrush x:Key="SuAccento" Color="#FFFFFF"/>
+    <SolidColorBrush x:Key="AvvisoSfondo" Color="#FFF4CE"/>
+    <SolidColorBrush x:Key="AvvisoTesto" Color="#6B4E00"/>
+    <FontFamily x:Key="Icone">Segoe Fluent Icons, Segoe MDL2 Assets</FontFamily>
+    <FontFamily x:Key="CarattereTitoli">Segoe UI Variable Display, Segoe UI</FontFamily>
+
+    <!-- ======== Focus da tastiera (doppio bordo, come in Windows 11) ======== -->
+    <Style x:Key="Focus">
+      <Setter Property="Control.Template">
+        <Setter.Value>
+          <ControlTemplate>
+            <Border BorderBrush="{DynamicResource Testo}" BorderThickness="2" CornerRadius="6" Margin="-3">
+              <Border BorderBrush="{DynamicResource Sfondo}" BorderThickness="1" CornerRadius="4"/>
+            </Border>
+          </ControlTemplate>
+        </Setter.Value>
+      </Setter>
+    </Style>
+
+    <!-- ======== Scala tipografica ======== -->
+    <Style x:Key="Titolo" TargetType="TextBlock">
+      <Setter Property="FontFamily" Value="{StaticResource CarattereTitoli}"/>
+      <Setter Property="FontSize" Value="28"/>
+      <Setter Property="LineHeight" Value="36"/>
+      <Setter Property="FontWeight" Value="SemiBold"/>
+      <Setter Property="Margin" Value="0,0,0,12"/>
+    </Style>
+    <Style x:Key="Sottotitolo" TargetType="TextBlock">
+      <Setter Property="Foreground" Value="{DynamicResource TestoTenue}"/>
+      <Setter Property="TextWrapping" Value="Wrap"/>
+      <Setter Property="LineHeight" Value="20"/>
+      <Setter Property="Margin" Value="0,0,0,24"/>
+    </Style>
+    <Style x:Key="Sezione" TargetType="TextBlock">
+      <Setter Property="FontFamily" Value="{StaticResource CarattereTitoli}"/>
+      <Setter Property="FontSize" Value="20"/>
+      <Setter Property="LineHeight" Value="28"/>
+      <Setter Property="FontWeight" Value="SemiBold"/>
+      <Setter Property="TextWrapping" Value="Wrap"/>
+      <Setter Property="Margin" Value="0,12,0,8"/>
+    </Style>
+    <Style x:Key="TitoloRiquadro" TargetType="TextBlock">
+      <Setter Property="FontWeight" Value="SemiBold"/>
+      <Setter Property="LineHeight" Value="20"/>
+      <Setter Property="Margin" Value="0,0,0,4"/>
+    </Style>
+    <Style x:Key="Tenue" TargetType="TextBlock">
+      <Setter Property="Foreground" Value="{DynamicResource TestoTenue}"/>
+      <Setter Property="TextWrapping" Value="Wrap"/>
+      <Setter Property="LineHeight" Value="20"/>
+    </Style>
+    <Style x:Key="Didascalia" TargetType="TextBlock">
+      <Setter Property="Foreground" Value="{DynamicResource TestoTenue}"/>
+      <Setter Property="FontSize" Value="12"/>
+      <Setter Property="LineHeight" Value="16"/>
+      <Setter Property="TextWrapping" Value="Wrap"/>
+    </Style>
+
+    <!-- ======== Riquadro (scheda nella pagina) ======== -->
+    <Style x:Key="Riquadro" TargetType="Border">
+      <Setter Property="Background" Value="{DynamicResource SfondoScheda}"/>
+      <Setter Property="BorderBrush" Value="{DynamicResource Bordo}"/>
+      <Setter Property="BorderThickness" Value="1"/>
+      <Setter Property="CornerRadius" Value="4"/>
+      <Setter Property="Padding" Value="16"/>
+      <Setter Property="Margin" Value="0,0,0,12"/>
+    </Style>
+
+    <!-- ======== Pulsanti ======== -->
+    <Style x:Key="Primario" TargetType="Button">
+      <Setter Property="Foreground" Value="{DynamicResource SuAccento}"/>
+      <Setter Property="Background" Value="{DynamicResource Accento}"/>
+      <Setter Property="BorderBrush" Value="{DynamicResource Accento}"/>
+      <Setter Property="BorderThickness" Value="1"/>
+      <Setter Property="Padding" Value="16,6"/>
+      <Setter Property="MinHeight" Value="32"/>
+      <Setter Property="MinWidth" Value="96"/>
+      <Setter Property="Cursor" Value="Hand"/>
+      <Setter Property="HorizontalAlignment" Value="Left"/>
+      <Setter Property="FocusVisualStyle" Value="{StaticResource Focus}"/>
+      <Setter Property="Template">
+        <Setter.Value>
+          <ControlTemplate TargetType="Button">
+            <Border x:Name="Fondo" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}"
+                    BorderThickness="{TemplateBinding BorderThickness}" CornerRadius="4" Padding="{TemplateBinding Padding}">
+              <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+            </Border>
+            <ControlTemplate.Triggers>
+              <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="Fondo" Property="Opacity" Value="0.9"/></Trigger>
+              <Trigger Property="IsPressed" Value="True"><Setter TargetName="Fondo" Property="Opacity" Value="0.8"/></Trigger>
+              <Trigger Property="IsEnabled" Value="False"><Setter Property="Opacity" Value="0.4"/></Trigger>
+            </ControlTemplate.Triggers>
+          </ControlTemplate>
+        </Setter.Value>
+      </Setter>
+    </Style>
+    <Style x:Key="Secondario" TargetType="Button" BasedOn="{StaticResource Primario}">
+      <Setter Property="Foreground" Value="{DynamicResource Testo}"/>
+      <Setter Property="Background" Value="{DynamicResource SfondoScheda}"/>
+      <Setter Property="BorderBrush" Value="{DynamicResource Bordo}"/>
+    </Style>
+    <Style x:Key="Piccolo" TargetType="Button" BasedOn="{StaticResource Secondario}">
+      <Setter Property="Padding" Value="0"/>
+      <Setter Property="MinWidth" Value="32"/>
+      <Setter Property="Width" Value="32"/>
+      <Setter Property="Height" Value="32"/>
+      <Setter Property="FontSize" Value="16"/>
+    </Style>
+
+    <!-- ======== Interruttore SI/no (40x20, come ToggleSwitch) ======== -->
+    <Style x:Key="Interruttore" TargetType="CheckBox">
+      <Setter Property="Cursor" Value="Hand"/>
+      <Setter Property="FocusVisualStyle" Value="{StaticResource Focus}"/>
+      <Setter Property="Template">
+        <Setter.Value>
+          <ControlTemplate TargetType="CheckBox">
+            <Grid Width="40" Height="20" Background="Transparent">
+              <Border x:Name="Pista" CornerRadius="10" BorderThickness="1" BorderBrush="{DynamicResource TestoTenue}" Background="Transparent"/>
+              <Ellipse x:Name="Pallino" Width="12" Height="12" Margin="4,0" HorizontalAlignment="Left" Fill="{DynamicResource TestoTenue}"/>
+            </Grid>
+            <ControlTemplate.Triggers>
+              <Trigger Property="IsMouseOver" Value="True">
+                <Setter TargetName="Pallino" Property="Width" Value="14"/>
+                <Setter TargetName="Pallino" Property="Height" Value="14"/>
+                <Setter TargetName="Pallino" Property="Margin" Value="3,0"/>
+              </Trigger>
+              <Trigger Property="IsChecked" Value="True">
+                <Setter TargetName="Pista" Property="Background" Value="{DynamicResource Accento}"/>
+                <Setter TargetName="Pista" Property="BorderBrush" Value="{DynamicResource Accento}"/>
+                <Setter TargetName="Pallino" Property="Fill" Value="{DynamicResource SuAccento}"/>
+                <Setter TargetName="Pallino" Property="HorizontalAlignment" Value="Right"/>
+              </Trigger>
+              <Trigger Property="IsEnabled" Value="False"><Setter Property="Opacity" Value="0.4"/></Trigger>
+            </ControlTemplate.Triggers>
+          </ControlTemplate>
+        </Setter.Value>
+      </Setter>
+    </Style>
+
+    <!-- ======== Voce della barra laterale ======== -->
+    <Style x:Key="VoceMenu" TargetType="RadioButton">
+      <Setter Property="Foreground" Value="{DynamicResource Testo}"/>
+      <Setter Property="GroupName" Value="menu"/>
+      <Setter Property="Cursor" Value="Hand"/>
+      <Setter Property="Margin" Value="0,2"/>
+      <Setter Property="MinHeight" Value="36"/>
+      <Setter Property="FocusVisualStyle" Value="{StaticResource Focus}"/>
+      <Setter Property="Template">
+        <Setter.Value>
+          <ControlTemplate TargetType="RadioButton">
+            <Border x:Name="Fondo" Background="Transparent" CornerRadius="4" Padding="12,8">
+              <Grid>
+                <Border x:Name="Segno" Width="3" Height="16" CornerRadius="2" HorizontalAlignment="Left" Margin="-12,0,0,0"
+                        Background="{DynamicResource Accento}" Visibility="Hidden"/>
+                <ContentPresenter VerticalAlignment="Center"/>
+              </Grid>
+            </Border>
+            <ControlTemplate.Triggers>
+              <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="Fondo" Property="Background" Value="{DynamicResource Passaggio}"/></Trigger>
+              <Trigger Property="IsChecked" Value="True">
+                <Setter TargetName="Fondo" Property="Background" Value="{DynamicResource Selezione}"/>
+                <Setter TargetName="Segno" Property="Visibility" Value="Visible"/>
+              </Trigger>
+              <Trigger Property="IsEnabled" Value="False"><Setter Property="Opacity" Value="0.5"/></Trigger>
+            </ControlTemplate.Triggers>
+          </ControlTemplate>
+        </Setter.Value>
+      </Setter>
+    </Style>
+    <Style x:Key="Icona" TargetType="TextBlock">
+      <Setter Property="FontFamily" Value="{StaticResource Icone}"/>
+      <Setter Property="FontSize" Value="16"/>
+      <Setter Property="Width" Value="28"/>
+      <Setter Property="VerticalAlignment" Value="Center"/>
+    </Style>
+    <Style x:Key="IntestazioneMenu" TargetType="TextBlock">
+      <Setter Property="FontWeight" Value="SemiBold"/>
+      <Setter Property="Margin" Value="12,16,0,4"/>
+    </Style>
+    <Style x:Key="Pillola" TargetType="Border">
+      <Setter Property="Background" Value="{DynamicResource Accento}"/>
+      <Setter Property="CornerRadius" Value="8"/>
+      <Setter Property="Padding" Value="8,0,8,1"/>
+      <Setter Property="VerticalAlignment" Value="Center"/>
+      <Setter Property="Visibility" Value="Collapsed"/>
+    </Style>
+    <Style x:Key="TestoPillola" TargetType="TextBlock">
+      <Setter Property="FontSize" Value="12"/>
+      <Setter Property="Foreground" Value="{DynamicResource SuAccento}"/>
+      <Setter Property="Text" Value="consigliato"/>
+    </Style>
+
+    <!-- ======== Scelta in un elenco (es. account) ======== -->
+    <Style x:Key="Scelta" TargetType="RadioButton">
+      <Setter Property="Foreground" Value="{DynamicResource Testo}"/>
+      <Setter Property="Cursor" Value="Hand"/>
+      <Setter Property="FocusVisualStyle" Value="{StaticResource Focus}"/>
+      <Setter Property="Margin" Value="0,0,0,4"/>
+      <Setter Property="Template">
+        <Setter.Value>
+          <ControlTemplate TargetType="RadioButton">
+            <Border x:Name="Fondo" Background="{DynamicResource SfondoScheda}" BorderBrush="{DynamicResource Bordo}"
+                    BorderThickness="1" CornerRadius="4" Padding="16,12">
+              <ContentPresenter VerticalAlignment="Center"/>
+            </Border>
+            <ControlTemplate.Triggers>
+              <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="Fondo" Property="BorderBrush" Value="{DynamicResource TestoTenue}"/></Trigger>
+              <Trigger Property="IsChecked" Value="True">
+                <Setter TargetName="Fondo" Property="BorderBrush" Value="{DynamicResource Accento}"/>
+                <Setter TargetName="Fondo" Property="Background" Value="{DynamicResource Selezione}"/>
+              </Trigger>
+            </ControlTemplate.Triggers>
+          </ControlTemplate>
+        </Setter.Value>
+      </Setter>
+    </Style>
+
+    <!-- ======== Barre di scorrimento sottili (valgono per tutta la finestra) ======== -->
+    <Style x:Key="Maniglia" TargetType="Thumb">
+      <Setter Property="Template">
+        <Setter.Value>
+          <ControlTemplate TargetType="Thumb">
+            <Border x:Name="Corpo" CornerRadius="3" Margin="3" Background="{DynamicResource TestoTenue}" Opacity="0.45"/>
+            <ControlTemplate.Triggers>
+              <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="Corpo" Property="Opacity" Value="0.75"/></Trigger>
+              <Trigger Property="IsDragging" Value="True"><Setter TargetName="Corpo" Property="Opacity" Value="0.9"/></Trigger>
+            </ControlTemplate.Triggers>
+          </ControlTemplate>
+        </Setter.Value>
+      </Setter>
+    </Style>
+    <Style TargetType="ScrollBar">
+      <Setter Property="Width" Value="12"/>
+      <Setter Property="MinWidth" Value="12"/>
+      <Setter Property="Template">
+        <Setter.Value>
+          <ControlTemplate TargetType="ScrollBar">
+            <Grid Background="Transparent">
+              <Track x:Name="PART_Track" Orientation="Vertical" IsDirectionReversed="True">
+                <Track.Thumb><Thumb Style="{StaticResource Maniglia}"/></Track.Thumb>
+              </Track>
+            </Grid>
+          </ControlTemplate>
+        </Setter.Value>
+      </Setter>
+      <Style.Triggers>
+        <Trigger Property="Orientation" Value="Horizontal">
+          <Setter Property="Width" Value="Auto"/>
+          <Setter Property="MinWidth" Value="0"/>
+          <Setter Property="Height" Value="12"/>
+          <Setter Property="MinHeight" Value="12"/>
+          <Setter Property="Template">
+            <Setter.Value>
+              <ControlTemplate TargetType="ScrollBar">
+                <Grid Background="Transparent">
+                  <Track x:Name="PART_Track" Orientation="Horizontal">
+                    <Track.Thumb><Thumb Style="{StaticResource Maniglia}"/></Track.Thumb>
+                  </Track>
+                </Grid>
+              </ControlTemplate>
+            </Setter.Value>
+          </Setter>
+        </Trigger>
+      </Style.Triggers>
+    </Style>
+
+    <!-- ======== Barra di avanzamento (linea sottile con indicatore, come in Windows 11) ======== -->
+    <Style TargetType="ProgressBar">
+      <Setter Property="Height" Value="4"/>
+      <Setter Property="Template">
+        <Setter.Value>
+          <ControlTemplate TargetType="ProgressBar">
+            <Grid>
+              <Border x:Name="PART_Track" Height="1" VerticalAlignment="Center" Background="{DynamicResource TestoTenue}"/>
+              <Border x:Name="PART_Indicator" HorizontalAlignment="Left" CornerRadius="2" Background="{DynamicResource Accento}"/>
+            </Grid>
+          </ControlTemplate>
+        </Setter.Value>
+      </Setter>
+    </Style>
+
+    <Style x:Key="Pagina" TargetType="ScrollViewer">
+      <Setter Property="VerticalScrollBarVisibility" Value="Auto"/>
+      <Setter Property="Visibility" Value="Collapsed"/>
+      <Setter Property="Focusable" Value="False"/>
+    </Style>
+    <Style x:Key="CorpoPagina" TargetType="StackPanel">
+      <Setter Property="Margin" Value="40,32,40,40"/>
+      <Setter Property="HorizontalAlignment" Value="Left"/>
+    </Style>
+  </Window.Resources>
+
+  <Grid>
+    <Grid.ColumnDefinitions>
+      <ColumnDefinition Width="260"/>
+      <ColumnDefinition Width="*"/>
+    </Grid.ColumnDefinitions>
+
+    <!-- ===================== BARRA LATERALE ===================== -->
+    <Border Grid.Column="0" Background="{DynamicResource Pannello}" BorderBrush="{DynamicResource Bordo}" BorderThickness="0,0,1,0">
+      <DockPanel Margin="12,24,12,16">
+        <StackPanel DockPanel.Dock="Top" Margin="12,0,12,16">
+          <TextBlock Text="Temperino" FontFamily="{StaticResource CarattereTitoli}" FontSize="20" LineHeight="28" FontWeight="SemiBold"/>
+          <TextBlock x:Name="TestoVersione" Style="{StaticResource Didascalia}"/>
+        </StackPanel>
+        <StackPanel x:Name="Menu" KeyboardNavigation.DirectionalNavigation="Cycle">
+          <RadioButton x:Name="VoceHome" Style="{StaticResource VoceMenu}" Tag="Home" AutomationProperties.Name="Inizio">
+            <StackPanel Orientation="Horizontal"><TextBlock Style="{StaticResource Icona}" Text="&#xE80F;"/><TextBlock Text="Inizio"/></StackPanel>
+          </RadioButton>
+          <TextBlock Text="I tre passi" Style="{StaticResource IntestazioneMenu}"/>
+          <RadioButton x:Name="VoceControlla" Style="{StaticResource VoceMenu}" Tag="Controlla" AutomationProperties.Name="Passo 1, Controlla">
+            <DockPanel>
+              <Border x:Name="PillControlla" DockPanel.Dock="Right" Style="{StaticResource Pillola}"><TextBlock Style="{StaticResource TestoPillola}"/></Border>
+              <TextBlock Style="{StaticResource Icona}" Text="&#xE721;"/><TextBlock Text="1  Controlla"/>
+            </DockPanel>
+          </RadioButton>
+          <RadioButton x:Name="VoceProva" Style="{StaticResource VoceMenu}" Tag="Prova" AutomationProperties.Name="Passo 2, Prova">
+            <DockPanel>
+              <Border x:Name="PillProva" DockPanel.Dock="Right" Style="{StaticResource Pillola}"><TextBlock Style="{StaticResource TestoPillola}"/></Border>
+              <TextBlock Style="{StaticResource Icona}" Text="&#xE7B3;"/><TextBlock Text="2  Prova"/>
+            </DockPanel>
+          </RadioButton>
+          <RadioButton x:Name="VoceOttimizza" Style="{StaticResource VoceMenu}" Tag="Ottimizza" AutomationProperties.Name="Passo 3, Ottimizza">
+            <DockPanel>
+              <Border x:Name="PillOttimizza" DockPanel.Dock="Right" Style="{StaticResource Pillola}"><TextBlock Style="{StaticResource TestoPillola}"/></Border>
+              <TextBlock Style="{StaticResource Icona}" Text="&#xE945;"/><TextBlock Text="3  Ottimizza"/>
+            </DockPanel>
+          </RadioButton>
+          <TextBlock Text="Altre voci" Style="{StaticResource IntestazioneMenu}"/>
+          <RadioButton x:Name="VoceAccount" Style="{StaticResource VoceMenu}" Tag="Account" AutomationProperties.Name="Account esistente">
+            <DockPanel>
+              <Border x:Name="PillAccount" DockPanel.Dock="Right" Style="{StaticResource Pillola}"><TextBlock Style="{StaticResource TestoPillola}"/></Border>
+              <TextBlock Style="{StaticResource Icona}" Text="&#xE77B;"/><TextBlock Text="Account esistente"/>
+            </DockPanel>
+          </RadioButton>
+          <RadioButton x:Name="VoceImpostazioni" Style="{StaticResource VoceMenu}" Tag="Impostazioni" AutomationProperties.Name="Impostazioni">
+            <StackPanel Orientation="Horizontal"><TextBlock Style="{StaticResource Icona}" Text="&#xE713;"/><TextBlock Text="Impostazioni"/></StackPanel>
+          </RadioButton>
+          <RadioButton x:Name="VoceAnnulla" Style="{StaticResource VoceMenu}" Tag="Annulla" AutomationProperties.Name="Annulla">
+            <StackPanel Orientation="Horizontal"><TextBlock Style="{StaticResource Icona}" Text="&#xE7A7;"/><TextBlock Text="Annulla"/></StackPanel>
+          </RadioButton>
+          <RadioButton x:Name="VoceGuida" Style="{StaticResource VoceMenu}" Tag="Guida" AutomationProperties.Name="Guida">
+            <StackPanel Orientation="Horizontal"><TextBlock Style="{StaticResource Icona}" Text="&#xE897;"/><TextBlock Text="Guida"/></StackPanel>
+          </RadioButton>
+        </StackPanel>
+      </DockPanel>
+    </Border>
+
+    <!-- ===================== CONTENUTO ===================== -->
+    <Grid x:Name="Contenuto" Grid.Column="1">
+
+      <!-- ============ INIZIO ============ -->
+      <ScrollViewer x:Name="PaginaHome" Style="{StaticResource Pagina}">
+        <StackPanel Style="{StaticResource CorpoPagina}">
+          <TextBlock Style="{StaticResource Titolo}" Text="Benvenuto in Temperino"/>
+          <TextBlock Style="{StaticResource Sottotitolo}" Text="Windows 11 leggero per i PC della scuola: meno telemetria, pubblicità e programmi in memoria. Antivirus, aggiornamenti di sicurezza, stampa, rete, touch e penna restano come sono."/>
+          <StackPanel x:Name="HomeAvvisi"/>
+          <Border Style="{StaticResource Riquadro}">
+            <StackPanel>
+              <TextBlock Style="{StaticResource TitoloRiquadro}" Text="Questo PC"/>
+              <TextBlock x:Name="HomePC" TextWrapping="Wrap"/>
+              <TextBlock x:Name="HomeSistema" Style="{StaticResource Tenue}"/>
+              <TextBlock x:Name="HomeStato" Margin="0,12,0,0" FontWeight="SemiBold" TextWrapping="Wrap"/>
+            </StackPanel>
+          </Border>
+          <Border Style="{StaticResource Riquadro}" BorderBrush="{DynamicResource Accento}" BorderThickness="2">
+            <DockPanel>
+              <Button x:Name="HomeVaiPasso" DockPanel.Dock="Right" Style="{StaticResource Primario}" VerticalAlignment="Center" Content="Vai"
+                      AutomationProperties.Name="Vai al passo consigliato"/>
+              <StackPanel Margin="0,0,16,0">
+                <TextBlock Style="{StaticResource TitoloRiquadro}" Text="Passo consigliato"/>
+                <TextBlock x:Name="HomePasso" TextWrapping="Wrap"/>
+              </StackPanel>
+            </DockPanel>
+          </Border>
+          <TextBlock Style="{StaticResource Sezione}" Text="Primo utilizzo? Segui i passi nell'ordine"/>
+          <UniformGrid Columns="3">
+            <Border Style="{StaticResource Riquadro}" Margin="0,0,8,0">
+              <DockPanel>
+                <Button x:Name="VaiControlla" DockPanel.Dock="Bottom" Style="{StaticResource Secondario}" Tag="Controlla" Content="Apri" Margin="0,12,0,0"
+                        AutomationProperties.Name="Apri Controlla"/>
+                <StackPanel>
+                  <TextBlock Text="1" Style="{StaticResource Titolo}" Margin="0" Foreground="{DynamicResource Accento}"/>
+                  <TextBlock Style="{StaticResource TitoloRiquadro}" Text="Controlla"/>
+                  <TextBlock Style="{StaticResource Tenue}" Text="Fotografa il PC prima di cambiare qualcosa. Non cambia nulla."/>
+                </StackPanel>
+              </DockPanel>
+            </Border>
+            <Border Style="{StaticResource Riquadro}" Margin="4,0,4,0">
+              <DockPanel>
+                <Button x:Name="VaiProva" DockPanel.Dock="Bottom" Style="{StaticResource Secondario}" Tag="Prova" Content="Apri" Margin="0,12,0,0"
+                        AutomationProperties.Name="Apri Prova"/>
+                <StackPanel>
+                  <TextBlock Text="2" Style="{StaticResource Titolo}" Margin="0" Foreground="{DynamicResource Accento}"/>
+                  <TextBlock Style="{StaticResource TitoloRiquadro}" Text="Prova"/>
+                  <TextBlock Style="{StaticResource Tenue}" Text="Mostra voce per voce cosa cambierebbe. Non cambia nulla."/>
+                </StackPanel>
+              </DockPanel>
+            </Border>
+            <Border Style="{StaticResource Riquadro}" Margin="8,0,0,0">
+              <DockPanel>
+                <Button x:Name="VaiOttimizza" DockPanel.Dock="Bottom" Style="{StaticResource Secondario}" Tag="Ottimizza" Content="Apri" Margin="0,12,0,0"
+                        AutomationProperties.Name="Apri Ottimizza"/>
+                <StackPanel>
+                  <TextBlock Text="3" Style="{StaticResource Titolo}" Margin="0" Foreground="{DynamicResource Accento}"/>
+                  <TextBlock Style="{StaticResource TitoloRiquadro}" Text="Ottimizza"/>
+                  <TextBlock Style="{StaticResource Tenue}" Text="Applica le modifiche. Quasi tutto si annulla dalla pagina Annulla."/>
+                </StackPanel>
+              </DockPanel>
+            </Border>
+          </UniformGrid>
+        </StackPanel>
+      </ScrollViewer>
+
+      <!-- ============ CONTROLLA ============ -->
+      <ScrollViewer x:Name="PaginaControlla" Style="{StaticResource Pagina}">
+        <StackPanel Style="{StaticResource CorpoPagina}">
+          <TextBlock Style="{StaticResource Titolo}" Text="1  Controlla"/>
+          <TextBlock Style="{StaticResource Sottotitolo}" Text="Fotografa lo stato del PC. Sola lettura: non cambia nulla. Da fare prima e dopo l'ottimizzazione, per confrontare."/>
+          <Border Style="{StaticResource Riquadro}">
+            <StackPanel>
+              <TextBlock Style="{StaticResource TitoloRiquadro}" Text="Cosa viene controllato"/>
+              <TextBlock Style="{StaticResource Tenue}" Text="Sistema, disco, batteria e durata degli ultimi avvii; memoria e processi; programmi in avvio automatico; servizi e attività pianificate; criteri impostati; Defender; ultimi aggiornamenti; tracce di OneDrive; app e programmi installati."/>
+              <TextBlock Style="{StaticResource Tenue}" Margin="0,8,0,0" Text="Alla fine si apre un rapporto .txt e viene salvato l'elenco delle app dell'account."/>
+            </StackPanel>
+          </Border>
+          <Button x:Name="ControllaAvvia" Style="{StaticResource Primario}" Content="Avvia il controllo"/>
+          <StackPanel x:Name="ControllaEsecuzione"/>
+        </StackPanel>
+      </ScrollViewer>
+
+      <!-- ============ PROVA ============ -->
+      <ScrollViewer x:Name="PaginaProva" Style="{StaticResource Pagina}">
+        <StackPanel Style="{StaticResource CorpoPagina}">
+          <TextBlock Style="{StaticResource Titolo}" Text="2  Prova"/>
+          <TextBlock Style="{StaticResource Sottotitolo}" Text="Mostra, voce per voce, cosa cambierebbe con le impostazioni scelte. Non cambia nulla."/>
+          <Border Style="{StaticResource Riquadro}">
+            <DockPanel>
+              <Button x:Name="ProvaCambia" DockPanel.Dock="Right" Style="{StaticResource Secondario}" VerticalAlignment="Center" Tag="Impostazioni" Content="Cambia le impostazioni"/>
+              <StackPanel Margin="0,0,16,0">
+                <TextBlock Style="{StaticResource TitoloRiquadro}" Text="Con le impostazioni attuali"/>
+                <TextBlock x:Name="ProvaRiepilogo" Style="{StaticResource Tenue}"/>
+              </StackPanel>
+            </DockPanel>
+          </Border>
+          <Button x:Name="ProvaAvvia" Style="{StaticResource Primario}" Content="Avvia la prova"/>
+          <StackPanel x:Name="ProvaEsecuzione"/>
+        </StackPanel>
+      </ScrollViewer>
+
+      <!-- ============ OTTIMIZZA ============ -->
+      <ScrollViewer x:Name="PaginaOttimizza" Style="{StaticResource Pagina}">
+        <StackPanel Style="{StaticResource CorpoPagina}">
+          <TextBlock Style="{StaticResource Titolo}" Text="3  Ottimizza"/>
+          <TextBlock Style="{StaticResource Sottotitolo}" Text="Applica le modifiche a Windows, all'account con cui sei entrato e al profilo predefinito, il modello da cui nascono i nuovi account."/>
+          <Border Style="{StaticResource Riquadro}">
+            <DockPanel>
+              <Button x:Name="OttimizzaCambia" DockPanel.Dock="Right" Style="{StaticResource Secondario}" VerticalAlignment="Center" Tag="Impostazioni" Content="Cambia le impostazioni"/>
+              <StackPanel Margin="0,0,16,0">
+                <TextBlock Style="{StaticResource TitoloRiquadro}" Text="Cosa verrà fatto"/>
+                <TextBlock x:Name="OttimizzaRiepilogo" Style="{StaticResource Tenue}"/>
+              </StackPanel>
+            </DockPanel>
+          </Border>
+          <TextBlock x:Name="OttimizzaTitoloAvvisi" Style="{StaticResource Sezione}" Text="Da sapere prima"/>
+          <StackPanel x:Name="OttimizzaAvvisi"/>
+          <TextBlock x:Name="OttimizzaConsiglio" Foreground="{DynamicResource AvvisoTesto}" TextWrapping="Wrap" Margin="0,4,0,12"
+                     Text="Consiglio: non hai ancora fatto la Prova con queste impostazioni."/>
+          <TextBlock Style="{StaticResource Tenue}" Margin="0,0,0,16" Text="Tutto il resto si annulla dalla pagina Annulla. Prima di ottimizzare un PC importante, fai un'immagine del disco."/>
+          <StackPanel Orientation="Horizontal" Margin="0,0,0,16">
+            <CheckBox x:Name="OttimizzaConferma" Style="{StaticResource Interruttore}" VerticalAlignment="Center"
+                      AutomationProperties.Name="Ho letto e voglio applicare le modifiche"/>
+            <TextBlock Text="Ho letto e voglio applicare le modifiche" Margin="12,0,0,0" VerticalAlignment="Center"/>
+          </StackPanel>
+          <Button x:Name="OttimizzaAvvia" Style="{StaticResource Primario}" Content="Ottimizza" IsEnabled="False"/>
+          <StackPanel x:Name="OttimizzaEsecuzione"/>
+        </StackPanel>
+      </ScrollViewer>
+
+      <!-- ============ ACCOUNT ESISTENTE ============ -->
+      <ScrollViewer x:Name="PaginaAccount" Style="{StaticResource Pagina}">
+        <StackPanel Style="{StaticResource CorpoPagina}">
+          <TextBlock Style="{StaticResource Titolo}" Text="Account esistente"/>
+          <TextBlock Style="{StaticResource Sottotitolo}" Text="Sistema un account già creato (es. Alunno) con le impostazioni della sezione Account."/>
+          <Border Style="{StaticResource Riquadro}">
+            <StackPanel>
+              <TextBlock Style="{StaticResource TitoloRiquadro}" Text="Prima di cominciare"/>
+              <TextBlock Style="{StaticResource Tenue}" Text="Fai il primo accesso con l'account ed esci: al primo accesso Windows reimposta alcuni valori. Meglio se l'account è disconnesso."/>
+            </StackPanel>
+          </Border>
+          <TextBlock Style="{StaticResource Sezione}" Text="Scegli l'account"/>
+          <StackPanel x:Name="AccountElenco" AutomationProperties.Name="Elenco degli account"/>
+          <TextBlock x:Name="AccountVuoto" Style="{StaticResource Tenue}" Margin="0,0,0,12" Visibility="Collapsed"
+                     Text="Non ci sono altri account su questo PC. Crea l'account, fai il primo accesso, esci e poi torna qui."/>
+          <Button x:Name="AccountAvvia" Style="{StaticResource Primario}" Content="Sistema l'account scelto" IsEnabled="False" Margin="0,12,0,0"/>
+          <StackPanel x:Name="AccountEsecuzione"/>
+        </StackPanel>
+      </ScrollViewer>
+
+      <!-- ============ IMPOSTAZIONI ============ -->
+      <ScrollViewer x:Name="PaginaImpostazioni" Style="{StaticResource Pagina}">
+        <StackPanel Style="{StaticResource CorpoPagina}">
+          <TextBlock Style="{StaticResource Titolo}" Text="Impostazioni"/>
+          <TextBlock Style="{StaticResource Sottotitolo}" Text="Scegli cosa fa Temperino. Le voci segnate con (!) vanno valutate: non si annullano o richiedono attenzione nel tempo."/>
+          <Border Style="{StaticResource Riquadro}">
+            <DockPanel>
+              <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" VerticalAlignment="Center">
+                <Button x:Name="ImpRicarica" Style="{StaticResource Secondario}" Content="Scarta modifiche" Margin="0,0,8,0"/>
+                <Button x:Name="ImpPredefiniti" Style="{StaticResource Secondario}" Content="Valori predefiniti" Margin="0,0,8,0"/>
+                <Button x:Name="ImpSalva" Style="{StaticResource Primario}" Content="Salva"/>
+              </StackPanel>
+              <TextBlock x:Name="ImpStato" VerticalAlignment="Center" TextWrapping="Wrap" Margin="0,0,16,0"/>
+            </DockPanel>
+          </Border>
+          <StackPanel x:Name="ImpElenco"/>
+        </StackPanel>
+      </ScrollViewer>
+
+      <!-- ============ ANNULLA ============ -->
+      <ScrollViewer x:Name="PaginaAnnulla" Style="{StaticResource Pagina}">
+        <StackPanel Style="{StaticResource CorpoPagina}">
+          <TextBlock Style="{StaticResource Titolo}" Text="Annulla"/>
+          <TextBlock Style="{StaticResource Sottotitolo}" Text="Riporta Windows com'era prima dell'ultima ottimizzazione: registro, servizi e attività pianificate."/>
+          <Border Style="{StaticResource Riquadro}">
+            <StackPanel>
+              <TextBlock Style="{StaticResource TitoloRiquadro}" Text="Su questo PC"/>
+              <TextBlock x:Name="AnnullaInfo" Style="{StaticResource Tenue}"/>
+            </StackPanel>
+          </Border>
+          <Border Style="{StaticResource Riquadro}" Background="{DynamicResource AvvisoSfondo}" BorderThickness="0">
+            <DockPanel>
+              <TextBlock DockPanel.Dock="Left" Style="{StaticResource Icona}" Foreground="{DynamicResource AvvisoTesto}" VerticalAlignment="Top" Margin="0,2,0,0" Text="&#xE7BA;"/>
+              <StackPanel>
+                <TextBlock Style="{StaticResource TitoloRiquadro}" Foreground="{DynamicResource AvvisoTesto}" Text="Non tornano indietro"/>
+                <TextBlock Foreground="{DynamicResource AvvisoTesto}" TextWrapping="Wrap" LineHeight="20"
+                           Text="Le app tolte ai nuovi account (si reinstallano dallo Store), OneDrive eliminato e le modifiche agli account."/>
+              </StackPanel>
+            </DockPanel>
+          </Border>
+          <Button x:Name="AnnullaAvvia" Style="{StaticResource Primario}" Content="Riporta Windows com'era"/>
+          <StackPanel x:Name="AnnullaEsecuzione"/>
+        </StackPanel>
+      </ScrollViewer>
+
+      <!-- ============ GUIDA ============ -->
+      <ScrollViewer x:Name="PaginaGuida" Style="{StaticResource Pagina}">
+        <StackPanel Style="{StaticResource CorpoPagina}">
+          <TextBlock Style="{StaticResource Titolo}" Text="Guida"/>
+          <TextBlock Style="{StaticResource Sottotitolo}" Text="Come funziona Temperino, in breve."/>
+          <Border Style="{StaticResource Riquadro}">
+            <StackPanel>
+              <TextBlock Style="{StaticResource TitoloRiquadro}" Text="Cosa fa"/>
+              <TextBlock TextWrapping="Wrap" LineHeight="20" Text="Alleggerisce Windows 11 sui PC della scuola. Spegne telemetria, pubblicità, widget, programmi che restano in memoria e servizi inutili. Non tocca antivirus, aggiornamenti di sicurezza, stampa, rete, touch e penna."/>
+            </StackPanel>
+          </Border>
+          <Border Style="{StaticResource Riquadro}">
+            <StackPanel>
+              <TextBlock Style="{StaticResource TitoloRiquadro}" Text="I tre passi"/>
+              <TextBlock TextWrapping="Wrap" LineHeight="20" Margin="0,0,0,8" Text="1  Controlla: crea un rapporto sul PC (memoria, durata dell'avvio, servizi, app)."/>
+              <TextBlock TextWrapping="Wrap" LineHeight="20" Margin="0,0,0,8" Text="2  Prova: elenca cosa verrebbe cambiato con le impostazioni scelte."/>
+              <TextBlock TextWrapping="Wrap" LineHeight="20" Text="3  Ottimizza: applica a Windows, all'account con cui sei entrato e al profilo predefinito, il modello da cui Windows crea i nuovi account. Poi riavvia il PC e rifai Controlla per confrontare."/>
+            </StackPanel>
+          </Border>
+          <Border Style="{StaticResource Riquadro}">
+            <StackPanel>
+              <TextBlock Style="{StaticResource TitoloRiquadro}" Text="Altre voci"/>
+              <TextBlock TextWrapping="Wrap" LineHeight="20" Margin="0,0,0,8" Text="Account esistente: per gli account già creati (es. Alunno). Prima fai il primo accesso con quell'account ed esci."/>
+              <TextBlock TextWrapping="Wrap" LineHeight="20" Margin="0,0,0,8" Text="Impostazioni: SI/no per ogni voce. Le scelte si salvano in Impostazioni.json, accanto a Temperino.bat: se lo usi da chiavetta, valgono su tutti i PC."/>
+              <TextBlock TextWrapping="Wrap" LineHeight="20" Text="Annulla: riporta registro, servizi e attività di Windows com'erano. Non tornano: app tolte ai nuovi account, OneDrive eliminato, modifiche agli account."/>
+            </StackPanel>
+          </Border>
+          <Border Style="{StaticResource Riquadro}">
+            <StackPanel>
+              <TextBlock Style="{StaticResource TitoloRiquadro}" Text="Consigli"/>
+              <TextBlock TextWrapping="Wrap" LineHeight="20" Text="Ogni voce lascia un rapporto .txt (nome del PC e data) nella cartella Rapporti. Prima di ottimizzare un PC importante, fai un'immagine del disco."/>
+            </StackPanel>
+          </Border>
+          <Border Style="{StaticResource Riquadro}">
+            <StackPanel>
+              <TextBlock Style="{StaticResource TitoloRiquadro}" Text="Tastiera"/>
+              <TextBlock TextWrapping="Wrap" LineHeight="20" Text="Tab passa da un elemento all'altro, le frecce scorrono le voci del menu, Spazio o Invio attivano pulsanti e interruttori."/>
+            </StackPanel>
+          </Border>
+          <Border Style="{StaticResource Riquadro}">
+            <StackPanel>
+              <TextBlock Style="{StaticResource TitoloRiquadro}" Text="Versione"/>
+              <TextBlock x:Name="GuidaVersione" Style="{StaticResource Tenue}"/>
+            </StackPanel>
+          </Border>
+        </StackPanel>
+      </ScrollViewer>
+
+    </Grid>
+  </Grid>
+</Window>

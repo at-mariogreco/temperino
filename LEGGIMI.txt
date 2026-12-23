@@ -1,0 +1,196 @@
+﻿TEMPERINO 1.3  -  interfaccia grafica 1.0 RC
+Windows 11 leggero per i PC della scuola
+=========================================
+
+Temperino alleggerisce Windows 11 sui computer delle scuole, soprattutto notebook poco potenti
+usati a batteria. Spegne telemetria, pubblicità, widget, programmi che restano in memoria e
+servizi inutili. Rende uguali, e già ottimizzati, tutti gli account creati dopo.
+
+A CHI È RIVOLTO
+Agli assistenti tecnici del Ministero dell'Istruzione e del Merito, in particolare negli
+Istituti Comprensivi e negli Istituti Superiori. Si usa con una finestra (interfaccia grafica)
+oppure con il menu testuale: fanno le stesse cose. Non serve conoscere PowerShell.
+
+PRIMA DI USARLO, SAPPI CHE
+- Compatibilità dichiarata: Windows 11 Pro Education 26H2. È l'unica configurazione su cui
+  Temperino è stato provato.
+- Finora è stato usato in un solo istituto comprensivo, come progetto nato da esigenze reali.
+- Il codice è stato scritto con Claude, un modello di intelligenza artificiale di Anthropic.
+  L'idea, i requisiti, le scelte, la direzione del lavoro e le prove sui PC sono di Mario Greco,
+  assistente tecnico, che ha progettato Temperino per esigenze reali di scuola.
+- Software libero, copyleft: licenza GNU GPL versione 3 o successiva (vedi LICENSE.txt).
+  Nessuna garanzia.
+- Nessun componente di terze parti: solo PowerShell e strumenti già presenti in Windows.
+
+
+REQUISITI
+---------
+- Windows 11 Pro Education 26H2: è la versione di compatibilità dichiarata.
+  Su altre edizioni e versioni (Pro, Education, Enterprise, altre versioni di Windows 11)
+  Temperino non è stato provato: può funzionare, ma a tuo rischio. Su Home molti criteri
+  vengono ignorati e il risultato è parziale.
+- Un account amministratore.
+- Nient'altro: PowerShell 5.1 è già incluso in Windows.
+
+
+INTERFACCIA GRAFICA (1.0 RC)
+----------------------------
+Doppio clic su Temperino-GUI.bat e accetta la richiesta di amministratore. Si apre la
+finestra di Temperino, con il tema chiaro o scuro di Windows e il tuo colore d'accento.
+- A sinistra le voci: Inizio, i tre passi (Controlla, Prova, Ottimizza), Account esistente,
+  Impostazioni, Annulla, Guida. Il passo consigliato ha l'etichetta "consigliato".
+- Ogni operazione mostra il rapporto mentre lavora; alla fine "Apri il rapporto" lo apre nel
+  Blocco note. Il rapporto è lo stesso del menu testuale, nella cartella Rapporti.
+- Ottimizza parte solo dopo l'interruttore "Ho letto e voglio applicare le modifiche": vale
+  anche come conferma per le voci (!) attive (per esempio le app tolte ai nuovi account).
+- Le impostazioni si cambiano nella pagina Impostazioni e si salvano con "Salva". Se avvii
+  un'operazione con modifiche non salvate, Temperino chiede se salvarle o scartarle.
+- Durante un'operazione la finestra non si chiude, per non lasciare Windows a metà.
+- La finestra nera ridotta a icona serve solo a mostrare eventuali errori.
+Se qualcosa non va, puoi sempre usare il menu testuale (Temperino.bat): fa le stesse cose.
+
+
+MENU TESTUALE
+-------------
+1. Copia la cartella Temperino sul PC o su una chiavetta.
+2. Fai doppio clic su Temperino.bat e accetta la richiesta di amministratore.
+3. Segui i passi del menu nell'ordine:
+
+   [1] CONTROLLA   crea un rapporto sul PC (memoria, durata dell'avvio, servizi, app).
+                   Non cambia nulla.
+   [2] PROVA       mostra, voce per voce, cosa verrebbe cambiato. Non cambia nulla.
+   [3] OTTIMIZZA   applica le modifiche a Windows, all'account con cui sei entrato e al
+                   PROFILO PREDEFINITO (il modello da cui Windows crea i nuovi account).
+                   Alla fine propone il riavvio.
+
+4. Dopo il riavvio rifai [1] CONTROLLA e confronta i due rapporti.
+
+In fondo al menu Temperino suggerisce sempre il passo successivo.
+
+
+LE ALTRE VOCI
+-------------
+[4] Account esistente
+    Per gli account già creati, per esempio "Alunno". Fai prima il primo accesso con
+    quell'account ed esci: al primo accesso Windows reimposta alcuni valori (effetti visivi,
+    ricerca), e questa voce li sistema. Funziona meglio con l'account disconnesso.
+
+[5] Impostazioni
+    Elenco di tutte le voci con SI/no. Scrivi il numero per cambiarla, S per salvare.
+    Le voci segnate con (!) vanno valutate: non si annullano o richiedono attenzione nel tempo.
+    Le scelte si salvano in Impostazioni.json, accanto a Temperino.bat: se usi Temperino da
+    chiavetta, valgono su tutti i PC.
+
+[6] Annulla
+    Riporta registro, servizi e attività pianificate di Windows com'erano prima dell'ultima
+    ottimizzazione. NON tornano: le app tolte ai nuovi account (si reinstallano dallo Store),
+    OneDrive eliminato e le modifiche agli account.
+
+[7] Guida
+    Riassunto di queste istruzioni.
+
+
+COSA NON TOCCA
+--------------
+- Microsoft Defender: resta tutto attivo, compresa la protezione cloud. Temperino attiva in
+  più il blocco delle app potenzialmente indesiderate (PUA).
+- Windows Update: resta attivo. Temperino imposta solo l'orario attivo, per evitare riavvii
+  durante le lezioni, e, se lo scegli, blocca la versione di Windows.
+- Gli aggiornamenti dei browser e di Office.
+- Rete, DNS, file hosts, stampa, Bluetooth, sensori (rotazione dello schermo), tastiera
+  touch e penna.
+
+
+VOCI DA VALUTARE (!)
+--------------------
+- Elimina OneDrive (predefinito: no)
+  Disinstalla, blocca e cancella OneDrive per tutti. Non si annulla. Le cartelle OneDrive
+  che contengono file non vengono cancellate: il rapporto le segnala.
+  Non attivarlo se la scuola usa OneDrive o Microsoft 365 per salvare i file.
+- Blocca la versione di Windows (predefinito: no)
+  Il PC resta sulla versione attuale (per esempio 26H2) e riceve solo gli aggiornamenti
+  mensili. Va sbloccato o aggiornato prima della fine del supporto di quella versione.
+- Nuovi account: app come Amministratore (predefinito: SI)
+  I nuovi account ricevono solo le app che l'Amministratore ha ancora. Nel menu testuale
+  Temperino mostra l'elenco e chiede conferma; nella finestra la conferma è l'interruttore
+  "Ho letto e voglio applicare le modifiche" di Ottimizza.
+
+
+FILE E CARTELLE
+---------------
+README.md               presentazione del progetto (pagina GitHub)
+SVILUPPO.md             guida per chi vuole modificare o migliorare Temperino
+Temperino-GUI.bat       avvia l'interfaccia grafica
+Temperino.bat           avvia il menu testuale
+gui\                    l'interfaccia grafica (Finestra.xaml, TemperinoGUI.ps1)
+moduli\                 il programma (Menu, Comune, Controlla, Windows, Account)
+Impostazioni.json       le tue scelte (si crea al primo salvataggio dalla pagina Impostazioni)
+Rapporti\               un rapporto .txt per ogni operazione, con nome del PC e data
+C:\ProgramData\Temperino\
+                        registro delle modifiche di ogni PC (serve ad Annulla) e stato dei passi
+
+
+DA SAPERE
+---------
+- Prima di ottimizzare un PC importante, fai un'immagine del disco.
+- Alcuni criteri sono pensati da Microsoft per le edizioni Education ed Enterprise. Sulle
+  altre edizioni possono essere ignorati: per esempio la telemetria scende solo al livello
+  minimo consentito dall'edizione, e la sezione "Consigliati" del menu Start potrebbe restare.
+- Il rapporto di CONTROLLA descrive l'account che ha avviato Temperino come amministratore.
+
+
+LICENZA
+-------
+Temperino - ottimizzazione di Windows 11 per i PC delle scuole
+Autore: Mario Greco (2026). Codice scritto con Claude (Anthropic).
+
+Copyleft: questo programma è software libero: puoi ridistribuirlo e/o modificarlo secondo i termini
+della GNU General Public License pubblicata dalla Free Software Foundation, versione 3 o
+(a tua scelta) qualsiasi versione successiva. È distribuito nella speranza che sia utile,
+ma SENZA ALCUNA GARANZIA. Il testo ufficiale della licenza (in inglese) è in LICENSE.txt.
+
+
+VERSIONI
+--------
+1.3 con interfaccia grafica 1.0 RC (dicembre 2026)
+- Interfaccia grafica provata sul notebook di riferimento (Acer TravelMate Spin B3, Windows 11
+  Pro Education 26H2): controllo, prova, ottimizzazione di sistema e degli account, Annulla.
+  RC = candidata al rilascio: diventa 1.0 dopo la prova su altri PC.
+- Autore indicato nelle intestazioni (Mario Greco), licenza copyleft GNU GPL v3; dichiarato
+  l'uso di Claude (Anthropic) per scrivere il codice; nuovi README.md e SVILUPPO.md per la
+  pubblicazione su GitHub; commenti a tutte le funzioni comuni.
+- Compatibilità dichiarata: Windows 11 Pro Education 26H2.
+
+1.3 con interfaccia grafica 0.9 beta (dicembre 2026, prima prova)
+- Nuova interfaccia grafica (WPF) nello stile di Windows 11: tema chiaro, scuro e a contrasto
+  elevato, colore d'accento di Windows, uso da tastiera e con i lettori di schermo.
+  Usa gli stessi moduli del menu testuale: stessi rapporti, stesso registro per Annulla.
+- Windows.ps1: nuovo parametro -SenzaDomande (le conferme si danno nella finestra).
+- Account.ps1: nuovo parametro -Account <nome>, per scegliere l'account senza domande.
+- Il menu testuale funziona come prima.
+
+1.2 (dicembre 2026)
+- Codice più compatto (circa 140 righe in meno), stesso comportamento.
+- Ogni modifica passa da un'unica funzione (Invoke-Modifica) che simula, applica, annota
+  e conta: nei rapporti di PROVA e di OTTIMIZZA ogni voce ha la stessa descrizione, quindi
+  i due rapporti si confrontano riga per riga.
+- Elenchi comuni anche per le tracce di OneDrive e le chiavi dei programmi installati.
+- Disinstallazione di OneDrive e spegnimento dell'ibernazione: un codice di uscita diverso
+  da 0 ora risulta come errore nel rapporto.
+
+1.1 (dicembre 2026)
+- Funzioni ed elenchi comuni in un solo file (Comune.ps1): attività e servizi controllati
+  da CONTROLLA sono esattamente quelli cambiati da OTTIMIZZA.
+- Annulla ripristina anche l'avvio ritardato dei servizi.
+- Pulizia componenti: il rapporto riporta il codice di uscita di DISM; la barra di
+  avanzamento resta solo a schermo.
+- Registro di un account rimasto aperto da un'esecuzione interrotta: viene chiuso e riaperto.
+- CONTROLLA: se il profilo predefinito non si può leggere, OneDrive risulta "non verificabile";
+  usa l'unità di sistema reale; legge app e programmi una volta sola (più veloce).
+- Rapporti: le sezioni senza modifiche dicono "(tutto già a posto)"; un'unica sezione
+  Indicizzazione; i file e le cartelle che non esistono non contano più come "già a posto".
+- Impostazioni: messaggio chiaro se non si possono salvare (chiavetta protetta da scrittura).
+- Menu: la cartella Rapporti viene controllata una volta sola.
+
+1.0 (dicembre 2026)
+- Prima versione, per uso interno.

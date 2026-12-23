@@ -1,0 +1,6 @@
+# Su Windows i file devono avere righe CRLF (i .bat non funzionano con righe LF)
+*.ps1  text eol=crlf
+*.bat  text eol=crlf
+*.xaml text eol=crlf
+*.txt  text eol=crlf
+*.md   text eol=crlf
