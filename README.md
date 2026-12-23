@@ -6,6 +6,12 @@ Temperino alleggerisce Windows 11 sui computer delle scuole, soprattutto i noteb
 
 È rivolto agli **assistenti tecnici del Ministero dell'Istruzione e del Merito**, in particolare negli **Istituti Comprensivi** e negli **Istituti Superiori**. Si usa con una finestra in stile Windows 11 oppure con un menu testuale guidato: non serve conoscere PowerShell.
 
+> [!WARNING]
+> **Usi Temperino a tuo rischio.** È fornito "così com'è", senza alcuna garanzia.
+> Modifica registro, servizi e app di Windows: in caso di problemi potresti dover ripristinare o reinstallare il sistema, con possibile perdita di dati.
+> Prima di usarlo fai un'immagine del disco e una copia dei file importanti, e provalo su un solo PC.
+> Nei limiti consentiti dalla legge, l'autore non risponde di danni, perdita di dati o interruzioni del servizio. Valgono i punti 15, 16 e 17 della [licenza](LICENSE.txt).
+
 ## Prima di usarlo
 
 - **Compatibilità dichiarata: Windows 11 Pro Education 26H2.** È l'unica configurazione su cui Temperino è stato provato.
